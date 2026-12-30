@@ -1,11 +1,11 @@
 """The home page picture: hills whose outlines are strands.
 Each line is one birth year, and its height is the rate of new dementia diagnoses at each age (see dementia.py).
-Left to right is age: DNA first, then methylation, proteins, neurons and cognitive testing. The details along a line are decoration."""
+Left to right is age. Every line is a chain of neurons, and the cells along it are decoration."""
 import math, os, re
 import numpy as np
 from mtr_draw import *
 from dementia import rate
-from ends import dna, testing, end_strand
+from ends import end_strand
 class Bent(Pen):
     """A Pen whose straight rows follow a curve. x0 shifts the row, Y is the curve."""
     def __init__(s, c, bg, Y, x0): super().__init__(c, bg); s.Y, s.x0 = Y, x0
@@ -47,26 +47,17 @@ def slices(kind, x, y, w):
         t = re.sub(r'(?<=[\d.])(\d*\.\d)\d+|(\.\d)\d+', lambda m: m[1] or m[2], t[t.index('>')+1:t.rindex('</svg>')])
         o += f'<svg x="{f(x+i*w*1.105)}" y="{y}" width="{w}" height="{f(w*116/144)}" viewBox="0 0 144 116" stroke="none">{t}</svg>'
     return o
-def hills(W=340, H=330, n=14, top=167, gap=11, lift=15.5, ink=MAROON, bg=PALE, sun='#ffffff', sunat=(.2, .19, 27), born=(1902, 1941), brains=None, ages=(40, 95), cuts=(47.5, 57, 68, 82), k=2):
+def hills(W=340, H=330, n=10, top=167, gap=15, lift=15.5, ink=MAROON, bg=PALE, sun='#ffffff', sunat=(.2, .19, 27), born=(1902, 1938), brains=None, ages=(40, 95), k=2):
     """n lines, from the oldest birth year at the back to the youngest at the front. lift = height of 1 new case per 100 people a year.
     The study had not yet followed people born from 1932 past 85, so their lines end in dots there."""
     # brains = (color ending, x, y, width of one) puts the slices in place of the sun
-    names = ['tau', 'gfap', 'synuclein', 'tdp43', 'nfl', 's100b']; o = [f'<rect width="{W}" height="{H}" fill="{bg}"/>', slices(*brains) if brains else f'<circle cx="{f(W*sunat[0])}" cy="{f(H*sunat[1])}" r="{sunat[2]}" fill="{sun}" stroke="none"/>']
+    o = [f'<rect width="{W}" height="{H}" fill="{bg}"/>', slices(*brains) if brains else f'<circle cx="{f(W*sunat[0])}" cy="{f(H*sunat[1])}" r="{sunat[2]}" fill="{sun}" stroke="none"/>']
     xs = np.linspace(-6, W+6, 260); A = lambda x: ages[0]+x/W*(ages[1]-ages[0]); inv = lambda a: (a-ages[0])/(ages[1]-ages[0])*W
     for j in range(n):
         year = born[0]+(born[1]-born[0])*j/(n-1); base = top+j*gap; Y = lambda x, year=year, base=base: base-lift*float(rate(A(x), year))
         pts = 'L'.join(f(x)+' '+f(Y(x)) for x in xs); o.append(f'<path d="M{pts}L{W+6} {H+6}L-6 {H+6}z" fill="{bg}"/>')
-        z, a, b, e = (inv(c)+(j*m % 13)-6 for c, m in zip(cuts, (17, 23, 31, 29))); end = W-1
-        if year >= 1932: end = inv(85); e = end-(38 if j % 2 else 44)*W/340
-        p = Bent(ink, bg, Y, 0); dna(p, -10+(j*7 % 5), z); p.line(z, 0, a, 0, .95); x = z+6; i = 0
-        while x < a-5:                                    # methylation: sites drift from full to half with age
-            q = ((i*37+j*19) % 11)/11-.5; u = min(1, max(0, ((x-z)/(a-z)*.5+q*.35)*1.1)); p.site(x, 0, 1-u if i % 2 else u, 2.05); x += (6.2 if i % 2 == 0 else 15)+(i*29+j*7) % 7*.75; i += 1
-        o.append(p.finish()); X = (b-a)/2; p = Bent(ink, bg, Y, a+X); protein(p, names[j % 6], X, 0); o.append(p.finish())
-        X = (e-b)/2; p = Bent(ink, bg, Y, b+X); row = cells(j, X)
-        if row: neurons(p, [(0, X, 1, row)])
-        else: p.line(-X, 0, X, 0, .85); myelin(p, -X, 0, 1, 3, 2*X-2)
-        o.append(p.finish()); p = Bent(ink, bg, Y, 0); testing(p, e, end, 0, j*2); x = end+3.5
-        if year < 1932: p.line(end, 0, W+6, 0); x = W
-        while x < W: p.dot(x, 0, .75); x += 3.6
+        end = inv(85) if year >= 1932 else W+8; X = (end+6)/2
+        p = Bent(ink, bg, Y, X-6); neurons(p, [(0, X, 1, cells(j, X))]); x = X+3.5
+        while year >= 1932 and X-6+x < W: p.dot(x, 0, .75); x += 3.6
         o.append(p.finish())
     return svg(f'<g fill="none" stroke="{ink}" stroke-linecap="round" stroke-linejoin="round">'+''.join(o).replace('<rect ', '<rect stroke="none" ').replace(f'z" fill="{bg}"/>', f'z" fill="{bg}" stroke="none"/>')+'</g>', 0, 0, W, H, k)
