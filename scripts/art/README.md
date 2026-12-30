@@ -12,5 +12,6 @@
   front, and its height is the fitted rate of new dementia cases at each age. The cells along each line are decoration.
 - `slices.py` draws the cartoon brain slices (needs shapely). Its output in `slices/` is read by `hills.py` and `draw.py`.
 - `brains.py` prints the simulated figure in "Go big". It holds group averages only. Never put any person's real data in this repo.
+- `logo/` holds the Elliott Lab logo. `draw.py` recolors it for each background and makes the browser icon from the plain version.
 
 Files ending in `-night` are for the dark theme.

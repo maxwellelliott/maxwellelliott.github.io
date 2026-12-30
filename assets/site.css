@@ -28,7 +28,7 @@
   --synuclein: url(art/strand-synuclein.svg);
   --gfap: url(art/strand-gfap.svg);
   --dna: url(art/strand-dna.svg);
-  --brains: url(art/brains.svg);
+  --brains: url(art/brains.svg); --lab-name: url(art/lab-name.svg);
   --testing: url(art/strand-testing.svg);
 
   --head: "Sofia Sans Condensed", "Arial Narrow", Arial, sans-serif;
@@ -46,7 +46,7 @@
     --hills: url(art/hills-night.svg);
     --methylation: url(art/strand-methylation-night.svg); --neuron: url(art/strand-neuron-night.svg);
     --cerebellum: url(art/strand-cerebellum-night.svg); --tau: url(art/strand-tau-night.svg);
-    --synuclein: url(art/strand-synuclein-night.svg); --gfap: url(art/strand-gfap-night.svg); --dna: url(art/strand-dna-night.svg); --brains: url(art/brains-night.svg); --testing: url(art/strand-testing-night.svg);
+    --synuclein: url(art/strand-synuclein-night.svg); --gfap: url(art/strand-gfap-night.svg); --dna: url(art/strand-dna-night.svg); --brains: url(art/brains-night.svg); --lab-name: url(art/lab-name-night.svg); --testing: url(art/strand-testing-night.svg);
   }
 }
 :root[data-theme="dark"] {
@@ -56,7 +56,7 @@
   --hills: url(art/hills-night.svg);
   --methylation: url(art/strand-methylation-night.svg); --neuron: url(art/strand-neuron-night.svg);
   --cerebellum: url(art/strand-cerebellum-night.svg); --tau: url(art/strand-tau-night.svg);
-  --synuclein: url(art/strand-synuclein-night.svg); --gfap: url(art/strand-gfap-night.svg); --dna: url(art/strand-dna-night.svg); --brains: url(art/brains-night.svg); --testing: url(art/strand-testing-night.svg);
+  --synuclein: url(art/strand-synuclein-night.svg); --gfap: url(art/strand-gfap-night.svg); --dna: url(art/strand-dna-night.svg); --brains: url(art/brains-night.svg); --lab-name: url(art/lab-name-night.svg); --testing: url(art/strand-testing-night.svg);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -294,6 +294,8 @@ h3 { font-size: 1.5rem; line-height: 1.12; }
 .slice { aspect-ratio: 144 / 116; margin-bottom: 0.9rem; background: var(--brains) calc(var(--i) * 50%) 0 / calc(464 / 144 * 100%) auto no-repeat; }
 .slices h3 { font-size: 1.4375rem; }
 .slices p { font-size: 1.0625rem; line-height: 1.4; margin-top: 0.25rem; }
+.lab-name { display: block; aspect-ratio: 446 / 130; max-width: 34rem; margin-top: 1.25rem; background: var(--lab-name) left center / contain no-repeat; }
+.lab-name--large { max-width: 60rem; margin: 2.25rem 0 2.5rem; }
 .credits { border-top: 1px solid var(--title); margin-top: 1.5rem; }
 .credits > div { display: grid; grid-template-columns: 12rem minmax(0, 44rem); gap: 0.25rem 2rem; padding: 1rem 0; border-bottom: 1px solid var(--line); }
 .credits dt { font: 700 1.375rem/1.15 var(--head); color: var(--title); }
@@ -311,7 +313,8 @@ h3 { font-size: 1.5rem; line-height: 1.12; }
 .site-footer a { color: #fff; }
 .site-footer :focus-visible { outline-color: #fff; }
 .site-footer .strand { --strand: url(art/strand-footer.svg); margin-bottom: 2rem; }
-.site-footer__cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 2rem var(--gap); }
+.lab-initials { display: block; width: 11.5rem; aspect-ratio: 352 / 258; background: url(art/lab-initials-footer.svg) center / contain no-repeat; }
+.site-footer__cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) auto; gap: 2rem var(--gap); }
 .site-footer h2 { font-size: 1.3125rem; color: #fff; margin-bottom: 0.5rem; }
 .link-list { display: grid; grid-template-columns: repeat(3, max-content); gap: 0.15rem 2.5rem; }
 .link-list a { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.3rem 0; text-decoration-color: transparent; }
@@ -320,6 +323,8 @@ h3 { font-size: 1.5rem; line-height: 1.12; }
 .footer-base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #a8495b; font-size: 1rem; }
 
 /* ---------- small screens ---------- */
+
+@media (max-width: 1080px) { .site-footer__cols { grid-template-columns: minmax(0, 1fr) auto auto; } .link-list { grid-template-columns: repeat(2, max-content); } }
 
 @media (max-width: 900px) {
   .opening, .study, .study--flip, .join, .person { grid-template-columns: minmax(0, 1fr); }
