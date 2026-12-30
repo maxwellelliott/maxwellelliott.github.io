@@ -18,7 +18,7 @@ GitHub Pages serves, usually within a minute or two of a push.
 | `design/index.html` | Design, biology and credits (linked from the footer) |
 | `assets/site.css` | All styles, including dark mode |
 | `assets/art/` | The drawn hills and strands (made by `scripts/art/draw.py`) |
-| `assets/fonts/` | Frank Ruhl Libre, Alegreya Sans and Sometype Mono (SIL Open Font License) |
+| `assets/fonts/` | Sofia Sans and Sofia Sans Condensed (SIL Open Font License) |
 | `assets/site.js` | Dark-mode switch, phone menu, papers dot chart, Altmetric scores |
 | `images/` | Images hosted on this site (e.g. `headshot.jpeg`) |
 | `files/` | PDFs (old CV links point here, so keep these paths stable) |
