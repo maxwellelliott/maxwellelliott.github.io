@@ -131,7 +131,7 @@ h3 { font-size: 1.4375rem; line-height: 1.2; }
 .hills { position: relative; }
 .hills span { position: absolute; left: 1.25rem; font: 0.8125rem/1 var(--mono); color: var(--title); }
 .hills span:first-child { bottom: 51.2%; }
-.hills .stage { top: 23.4%; left: var(--at); transform: translateX(-50%); }
+.hills .stage { top: 24.6%; left: var(--at); transform: translateX(-50%); }
 .hills span:last-child { top: 95.6%; }
 .ages { position: relative; height: 2.1rem; font: 0.8125rem/1 var(--mono); color: var(--quiet); }
 .ages span { position: absolute; top: 0.6rem; left: var(--at); transform: translateX(-50%); }
@@ -294,8 +294,8 @@ h3 { font-size: 1.4375rem; line-height: 1.2; }
 .cells svg { height: 6.5rem; width: 100%; margin-bottom: 0.75rem; fill: var(--soft); }
 .cells h3, .specimens h3 { font-size: 1.3125rem; }
 .cells p { font-size: 1.0625rem; line-height: 1.4; margin-top: 0.25rem; }
-.slices { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; margin-top: 2rem; }
-.slice { aspect-ratio: 142 / 116; margin-bottom: 0.9rem; background: var(--brains) calc(var(--i) * 100% / 3) 0 / calc(604 / 142 * 100%) auto no-repeat; }
+.slices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; margin-top: 2rem; }
+.slice { aspect-ratio: 144 / 116; margin-bottom: 0.9rem; background: var(--brains) calc(var(--i) * 50%) 0 / calc(464 / 144 * 100%) auto no-repeat; }
 .slices h3 { font-size: 1.3125rem; }
 .slices p { font-size: 1.0625rem; line-height: 1.4; margin-top: 0.25rem; }
 .credits { border-top: 1px solid var(--title); margin-top: 1.5rem; }
@@ -358,7 +358,9 @@ h3 { font-size: 1.4375rem; line-height: 1.2; }
   .site-footer__cols { grid-template-columns: minmax(0, 1fr); }
   .link-list { grid-template-columns: repeat(2, max-content); }
   .hills span { font-size: 0.6875rem; }
-  .slices { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.25rem; }
+  .slices { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+  .slices > div { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); column-gap: 1.25rem; }
+  .slice { grid-row: 1 / 3; align-self: start; }
   .specimens, .credits > div, #testing .credits > div { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }

@@ -38,14 +38,14 @@ def cells(j, X, ok=lambda v: True):
     while out and out[0][0] in 'SB': out.pop(0)
     while out and out[-1][0] in 'CBG': out.pop()
     return out
-STAGES = ('young', 'midlife', 'older', 'dementia')
+STAGES = ('young', 'older', 'dementia')
 def slices(kind, x, y, w):
-    """Four coronal brain slices in a row (made by slices.py). The wider gap marks dementia as a disease, not the last age."""
+    """Three cartoon brains in a row (made by slices.py)."""
     o = ''
     for i, n in enumerate(STAGES):
         t = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'slices', f'brain_{n}_{kind}.svg')).read(); t = re.sub(r'<title>.*?</title>|<metadata.*?</metadata>', '', t, flags=re.S)
         t = re.sub(r'(?<=[\d.])(\d*\.\d)\d+|(\.\d)\d+', lambda m: m[1] or m[2], t[t.index('>')+1:t.rindex('</svg>')])
-        o += f'<svg x="{f(x+i*w*1.06+(w*.12 if i == 3 else 0))}" y="{y}" width="{w}" height="{f(w*116/142)}" viewBox="0 0 142 116" stroke="none">{t}</svg>'
+        o += f'<svg x="{f(x+i*w*1.105)}" y="{y}" width="{w}" height="{f(w*116/144)}" viewBox="0 0 144 116" stroke="none">{t}</svg>'
     return o
 def hills(W=340, H=330, n=14, top=167, gap=11, lift=15.5, ink=MAROON, bg=PALE, sun='#ffffff', sunat=(.2, .19, 27), born=(1902, 1941), brains=None, ages=(40, 95), cuts=(47.5, 57, 68, 82), k=2):
     """n lines, from the oldest birth year at the back to the youngest at the front. lift = height of 1 new case per 100 people a year.

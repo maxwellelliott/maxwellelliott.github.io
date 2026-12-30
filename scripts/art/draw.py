@@ -13,5 +13,5 @@ NIGHT = '#1c0d11'
 for k in ('dna', 'methylation', 'neuron', 'testing', 'cerebellum', 'tau', 'synuclein', 'gfap'):
     w('strand-'+k, row(k, SOFT, '#ffffff')); w('strand-'+k+'-night', row(k, '#a8707b', NIGHT))
 w('strand-footer', row('neuron', PALE, MAROON))
-w('hills', hills(brains=('on-pink', 15, 20, 60))); w('hills-night', hills(ink=PALE, bg=MAROON, brains=('gold', 15, 20, 60)))
+w('hills', hills(brains=('on-pink', 17, 15, 76))); w('hills-night', hills(ink=PALE, bg=MAROON, brains=('gold', 17, 15, 76)))
 for a, b in (('brains', 'brains_panel'), ('brains-night', 'brains_panel_dark')): w(a, re.sub(r'<metadata.*?</metadata>', '', open(os.path.join(HERE, 'slices', b+'.svg')).read(), flags=re.S))
