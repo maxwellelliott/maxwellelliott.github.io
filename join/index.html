@@ -6,9 +6,8 @@
   <title>Join the lab · Maxwell Elliott</title>
   <meta name="description" content="Maxwell Elliott is recruiting PhD students and a postdoctoral fellow at the University of Minnesota.">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:wght@400;600;700;750&display=swap">
+  <link rel="preload" href="../assets/fonts/frank-ruhl-libre.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/alegreya-sans-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/site.css">
   <script>
     document.documentElement.classList.add("js");
@@ -57,40 +56,39 @@
 </header>
 
 <main id="main">
-  <div class="page-head page-head--photo">
-    <img class="page-head__photo" src="../images/stone-arch-bridge-night.jpg" alt="The Stone Arch Bridge and downtown Minneapolis lit up at night, reflected in the Mississippi River" width="2400" height="1349">
-    <div class="title-block ruled">
+  <section class="opening">
+    <div class="opening__text">
       <h1>Join the lab</h1>
-      <p>I’m recruiting PhD students and a postdoctoral fellow to study individual differences in cognitive and brain aging at the University of Minnesota.</p>
+      <p class="lede">I’m recruiting PhD students and a postdoctoral fellow to study individual differences in cognitive and brain aging at the University of Minnesota.</p>
+      <div class="actions">
+        <a class="button" href="mailto:maxwe128@umn.edu"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg> Email maxwe128@umn.edu</a>
+        <a class="arrow-link" href="https://cla.umn.edu/psychology/graduate/how-apply">PhD application instructions</a>
+      </div>
     </div>
-    <p class="photo-credit">Stone Arch Bridge, Minneapolis. Photo: <a href="https://commons.wikimedia.org/wiki/File:Stone_Arch_Bridge_-_Minneapolis.JPG">Vasanth Rajkumar</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, resized</p>
-  </div>
+    <figure class="photo">
+      <img src="../images/stone-arch-bridge-night.jpg" alt="The Stone Arch Bridge and downtown Minneapolis lit up at night, reflected in the Mississippi River" width="2400" height="1349">
+      <figcaption class="caption">Stone Arch Bridge, Minneapolis. Photo: <a href="https://commons.wikimedia.org/wiki/File:Stone_Arch_Bridge_-_Minneapolis.JPG">Vasanth Rajkumar</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, resized</figcaption>
+    </figure>
+  </section>
 
-  <div class="page-body">
+  <div class="section">
+    <div class="strand" style="--strand: var(--cerebellum)" aria-hidden="true"></div>
     <div class="join">
+      <!-- To close a position: set data-status="filled" and change the word to Filled. -->
       <div>
-        <!-- To close a position: set data-status="filled" and change the word to Filled. -->
-        <div class="positions">
           <article class="position">
-            <h2 class="h3-like"><span>PhD students</span></h2>
-            <p class="status" data-status="open">Open</p>
+            <div class="position__head"><h2>PhD students</h2><span class="status" data-status="open">Open</span></div>
             <p>I am recruiting 1–2 PhD students to join my lab at the University of Minnesota. My primary appointment is in the <a href="https://cla.umn.edu/psychology/graduate/areas-specialization/clinical-science-and-psychopathology-research-program-cspr">Clinical Science and Psychopathology Research (CSPR) program</a>, and I have a secondary appointment in the <a href="https://cla.umn.edu/psychology/graduate/areas-specialization/personality-individual-differences-and-behavior-genetics-pib">Personality, Individual Differences, and Behavior Genetics (PIB) program</a>.</p>
             <p>I can work with students from either PhD program, though I have higher priority to recruit PhD students into the CSPR program.</p>
             <p>If you are interested in my lab and have questions, please don’t hesitate to reach out by email. See the <a href="https://cla.umn.edu/psychology/graduate/how-apply">University of Minnesota Department of Psychology website</a> for application instructions.</p>
           </article>
           <article class="position">
-            <h2 class="h3-like"><span>Postdoctoral fellow</span></h2>
-            <p class="status" data-status="open">Open</p>
+            <div class="position__head"><h2>Postdoctoral fellow</h2><span class="status" data-status="open">Open</span></div>
             <p>I am recruiting a postdoctoral fellow to join my lab. If you are interested, please reach out by email, and we can discuss further.</p>
           </article>
-        </div>
-        <div class="actions">
-          <a class="button" href="mailto:maxwe128@umn.edu"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg> Email maxwe128@umn.edu</a>
-          <a class="button button--quiet" href="https://cla.umn.edu/psychology/graduate/how-apply">PhD application instructions <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
-        </div>
       </div>
-      <figure class="portrait ruled">
-        <img src="../images/headshot.jpeg" alt="Maxwell Elliott" width="400" height="500">
+      <figure class="portrait">
+        <img src="../images/headshot.jpeg" alt="Maxwell Elliott" width="400" height="500" loading="lazy">
         <figcaption><b>Maxwell Elliott</b>Assistant Professor, Department of Psychology, University of Minnesota, Minneapolis</figcaption>
       </figure>
     </div>
@@ -98,28 +96,31 @@
 </main>
 
 <footer class="site-footer">
-  <div>
-    <h2>Contact</h2>
-    <ul>
-      <li><a href="mailto:maxwe128@umn.edu">maxwe128@umn.edu</a></li>
-      <li>Department of Psychology</li>
-      <li>University of Minnesota, Minneapolis</li>
-    </ul>
-  </div>
-  <div>
-    <h2>Links</h2>
-    <ul class="link-list">
-      <li><a href="https://scholar.google.com/citations?user=gxzXE7MAAAAJ&amp;hl=en"><svg class="icon" aria-hidden="true"><use href="#i-googlescholar"/></svg>Google Scholar</a></li>
-      <li><a href="https://orcid.org/0000-0003-1083-6277"><svg class="icon" aria-hidden="true"><use href="#i-orcid"/></svg>ORCID</a></li>
-      <li><a href="https://www.researchgate.net/profile/Maxwell-Elliott/"><svg class="icon" aria-hidden="true"><use href="#i-researchgate"/></svg>ResearchGate</a></li>
-      <li><a href="https://github.com/maxwellelliott"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a></li>
-      <li><a href="https://bsky.app/profile/maxwellelliott.bsky.social"><svg class="icon" aria-hidden="true"><use href="#i-bluesky"/></svg>Bluesky</a></li>
-      <li><a href="https://twitter.com/max12elliott"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>X (Twitter)</a></li>
-    </ul>
+  <div class="strand" aria-hidden="true"></div>
+  <div class="site-footer__cols">
+    <div>
+      <h2>Contact</h2>
+      <ul>
+        <li><a href="mailto:maxwe128@umn.edu">maxwe128@umn.edu</a></li>
+        <li>Department of Psychology</li>
+        <li>University of Minnesota, Minneapolis</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Links</h2>
+      <ul class="link-list">
+        <li><a href="https://scholar.google.com/citations?user=gxzXE7MAAAAJ&amp;hl=en"><svg class="icon" aria-hidden="true"><use href="#i-googlescholar"/></svg>Google Scholar</a></li>
+        <li><a href="https://orcid.org/0000-0003-1083-6277"><svg class="icon" aria-hidden="true"><use href="#i-orcid"/></svg>ORCID</a></li>
+        <li><a href="https://www.researchgate.net/profile/Maxwell-Elliott/"><svg class="icon" aria-hidden="true"><use href="#i-researchgate"/></svg>ResearchGate</a></li>
+        <li><a href="https://github.com/maxwellelliott"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a></li>
+        <li><a href="https://bsky.app/profile/maxwellelliott.bsky.social"><svg class="icon" aria-hidden="true"><use href="#i-bluesky"/></svg>Bluesky</a></li>
+        <li><a href="https://twitter.com/max12elliott"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>X (Twitter)</a></li>
+      </ul>
+    </div>
   </div>
   <div class="footer-base">
     <p>© 2026 Maxwell Elliott</p>
-    <a class="back-top" href="#top">Back to top <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <a href="#top">Back to top</a>
   </div>
 </footer>
 <script src="../assets/site.js"></script>

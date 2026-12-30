@@ -32,7 +32,7 @@
   var header = document.querySelector(".site-header");
   var button = document.querySelector("[data-menu-toggle]");
   if (!header || !button) return;
-  var small = window.matchMedia("(max-width: 640px)");
+  var small = window.matchMedia("(max-width: 760px)");
 
   function isOpen() { return button.getAttribute("aria-expanded") === "true"; }
   function set(open) {
@@ -57,76 +57,13 @@
   small.addEventListener("change", function () { if (!small.matches) set(false); });
 })();
 
-// Home: on wide screens the plate follows whichever note is mid-screen.
-// On phones the plate sits in the page once, with a two-way toggle instead.
-(function () {
-  var plate = document.querySelector("[data-plate]");
-  var steps = document.querySelectorAll("[data-step]");
-  if (!plate || !steps.length) return;
-
-  var zoomed = { scan: 1, cluster: 1, year: 1, pace: 1 };
-  var buttons = plate.querySelectorAll("[data-view]");
-  var small = window.matchMedia("(max-width: 960px)");
-  var current = null;
-  var mobileView = "hero";
-  var observer = null;
-
-  function show(step) {
-    if (step === current) return;
-    current = step;
-    plate.setAttribute("data-state", step);
-    if (zoomed[step]) plate.setAttribute("data-zoom", "");
-    else plate.removeAttribute("data-zoom");
-  }
-
-  buttons.forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      mobileView = btn.getAttribute("data-view");
-      buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b === btn)); });
-      show(mobileView);
-    });
-  });
-
-  function setup() {
-    if (observer) { observer.disconnect(); observer = null; }
-    if (small.matches) { show(mobileView); return; }
-    if (!("IntersectionObserver" in window)) return;
-    observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) show(entry.target.getAttribute("data-step"));
-      });
-    }, { rootMargin: "-45% 0px -45% 0px" });
-    steps.forEach(function (s) { observer.observe(s); });
-  }
-  setup();
-  small.addEventListener("change", setup);
-})();
-
-// Papers page: draw papers-per-year from the list itself, so adding a paper updates it.
+// Papers page: one dot per paper, drawn from the list itself, so adding a paper adds its dot.
+// Solid dots are published papers and open dots are preprints, like methylated and unmethylated sites.
 (function () {
   var holder = document.querySelector("[data-year-axis]");
-  if (!holder) return;
   var groups = Array.prototype.slice.call(document.querySelectorAll("[data-year]"));
-  if (!groups.length) return;
-
-  var counts = groups.map(function (g) {
-    return { year: +g.getAttribute("data-year"), n: g.querySelectorAll(".paper").length, id: g.id };
-  }).sort(function (a, b) { return a.year - b.year; });
-
-  var first = counts[0].year, last = counts[counts.length - 1].year;
-  var byYear = {};
-  counts.forEach(function (c) { byYear[c.year] = c; });
-  var max = Math.max.apply(null, counts.map(function (c) { return c.n; }));
-
-  var W = 960, H = 150, top = 22, base = 118, span = last - first + 1;
-  var step = W / span, barW = Math.min(46, step * 0.62);
+  if (!holder || !groups.length) return;
   var ns = "http://www.w3.org/2000/svg";
-  var svg = document.createElementNS(ns, "svg");
-  svg.setAttribute("viewBox", "0 0 " + W + " " + H);
-  svg.setAttribute("role", "img");
-  var total = counts.reduce(function (s, c) { return s + c.n; }, 0);
-  svg.setAttribute("aria-label", total + " papers from " + first + " to " + last + ", counted by year");
-
   function el(name, attrs, text) {
     var e = document.createElementNS(ns, name);
     for (var k in attrs) e.setAttribute(k, attrs[k]);
@@ -134,87 +71,40 @@
     return e;
   }
 
-  for (var y = first; y <= last; y++) {
-    var cx = step * (y - first) + step / 2;
-    var c = byYear[y];
-    if (c) {
-      var h = (base - top) * (c.n / max);
-      var a = el("a", { href: "#" + c.id, "class": "bar-link" });
-      a.appendChild(el("title", {}, y + ": " + c.n + (c.n === 1 ? " paper" : " papers")));
-      a.appendChild(el("rect", { "class": "bar", x: cx - barW / 2, y: base - h, width: barW, height: h }));
-      a.appendChild(el("text", { x: cx, y: base - h - 7, "text-anchor": "middle" }, c.n));
-      svg.appendChild(a);
-    }
-    svg.appendChild(el("text", { x: cx, y: base + 24, "text-anchor": "middle", "class": (last - y) % 2 ? "yr yr-alt" : "yr" }, String(y)));
-  }
+  var byYear = {}, total = 0, tallest = 0;
+  groups.forEach(function (g) {
+    var papers = Array.prototype.slice.call(g.querySelectorAll(".paper"));
+    byYear[+g.getAttribute("data-year")] = papers;
+    total += papers.length;
+    tallest = Math.max(tallest, papers.length);
+  });
+  var years = Object.keys(byYear).map(Number), first = Math.min.apply(null, years), last = Math.max.apply(null, years);
+  var W = 960, gap = 24, base = tallest * gap + 14, step = W / (last - first + 1);
+  var hint = "Each dot is a paper. Open dots are preprints. Pick one to jump to it.";
+  var svg = el("svg", { viewBox: "0 0 " + W + " " + (base + 34), role: "group", "aria-label": total + " papers from " + first + " to " + last + ", one dot each" });
+  var title = document.createElement("p");
+  title.className = "year-axis__title";
+  title.textContent = hint;
+
   svg.appendChild(el("line", { "class": "base", x1: 0, y1: base, x2: W, y2: base }));
+  for (var y = first; y <= last; y++) {
+    var cx = step * (y - first) + step / 2, papers = byYear[y] || [];
+    if (papers.length) svg.appendChild(el("line", { "class": "stem", x1: cx, y1: base, x2: cx, y2: base - papers.length * gap + 4 }));
+    papers.forEach(function (p, i) {
+      var name = p.querySelector(".paper__title").textContent.trim(), venue = p.querySelector(".paper__venue i").textContent;
+      p.id = p.id || "p" + y + "-" + (papers.length - i);
+      var a = el("a", { href: "#" + p.id, "aria-label": name + ", " + y, "class": /^Preprint/.test(venue) ? "preprint" : "published" });
+      a.appendChild(el("circle", { cx: cx, cy: base - (papers.length - i) * gap + 4, r: 8 }));
+      function show() { title.textContent = name + ". " + venue + ", " + p.closest("[data-year]").getAttribute("data-year"); }
+      function hide() { title.textContent = hint; }
+      a.addEventListener("mouseenter", show); a.addEventListener("focus", show);
+      a.addEventListener("mouseleave", hide); a.addEventListener("blur", hide);
+      svg.appendChild(a);
+    });
+    svg.appendChild(el("text", { x: cx, y: base + 26, "text-anchor": "middle", "class": (last - y) % 2 ? "yr-alt" : "yr" }, String(y)));
+  }
   holder.appendChild(svg);
-})();
-
-// People page: one group at a time, as tabs. The URL hash (#staff) picks the tab, so links can point at a group.
-(function () {
-  var root = document.querySelector("[data-people]");
-  if (!root) return;
-  var list = root.querySelector("[data-tablist]");
-  var tabs = Array.prototype.slice.call(list.querySelectorAll("a"));
-  var panels = tabs.map(function (t) { return document.getElementById(t.hash.slice(1)); });
-
-  list.setAttribute("role", "tablist");
-  list.setAttribute("aria-label", "Lab members by role");
-  tabs.forEach(function (tab, i) {
-    tab.parentNode.setAttribute("role", "presentation");
-    tab.setAttribute("role", "tab");
-    tab.id = "tab-" + panels[i].id;
-    tab.setAttribute("aria-controls", panels[i].id);
-    panels[i].setAttribute("role", "tabpanel");
-    panels[i].setAttribute("aria-labelledby", tab.id);
-    panels[i].setAttribute("tabindex", "0");
-  });
-
-  function select(i, focus) {
-    tabs.forEach(function (tab, j) {
-      var on = i === j;
-      tab.setAttribute("aria-selected", String(on));
-      tab.setAttribute("tabindex", on ? "0" : "-1");
-      panels[j].hidden = !on;
-    });
-    if (focus) tabs[i].focus();
-  }
-  function choose(i, focus) {
-    select(i, focus);
-    history.replaceState(null, "", "#" + panels[i].id);
-  }
-  function fromHash() {
-    var id = location.hash.slice(1);
-    for (var i = 0; i < panels.length; i++) if (panels[i].id === id) return i;
-    return -1;
-  }
-
-  tabs.forEach(function (tab, i) {
-    tab.addEventListener("click", function (e) {
-      e.preventDefault();
-      choose(i);
-    });
-    tab.addEventListener("keydown", function (e) {
-      var n = tabs.length, j = null;
-      if (e.key === "ArrowRight") j = (i + 1) % n;
-      else if (e.key === "ArrowLeft") j = (i - 1 + n) % n;
-      else if (e.key === "Home") j = 0;
-      else if (e.key === "End") j = n - 1;
-      else if (e.key === " ") j = i;
-      if (j === null) return;
-      e.preventDefault();
-      choose(j, true);
-    });
-  });
-  window.addEventListener("hashchange", function () {
-    var i = fromHash();
-    if (i > -1) select(i);
-  });
-
-  list.hidden = false;
-  root.setAttribute("data-tabs", "");
-  select(Math.max(0, fromHash()));
+  holder.appendChild(title);
 })();
 
 // Papers page: an Altmetric attention score under each paper that has a DOI and has been mentioned

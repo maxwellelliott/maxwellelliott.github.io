@@ -6,9 +6,8 @@
   <title>Lab news · Maxwell Elliott</title>
   <meta name="description" content="News from the Elliott Lab at the University of Minnesota.">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:wght@400;600;700;750&display=swap">
+  <link rel="preload" href="../assets/fonts/frank-ruhl-libre.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/alegreya-sans-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/site.css">
   <script>
     document.documentElement.classList.add("js");
@@ -58,14 +57,13 @@
 
 <main id="main">
   <div class="page-head">
-    <div class="title-block ruled">
-      <h1>Lab news</h1>
-      <p>News from the Elliott Lab at the University of Minnesota, newest first.</p>
-    </div>
+    <h1>Lab news</h1>
+    <p>News from the Elliott Lab at the University of Minnesota, newest first.</p>
   </div>
 
-  <div class="page-body">
+  <div class="section">
     <!-- To add news: copy one <li class="news-item"> block to the top of its year (add a year-group if needed). -->
+    <div class="strand" style="--strand: var(--cerebellum)" aria-hidden="true"></div>
     <section class="year-group" id="y2025" aria-labelledby="y2025-h">
       <h2 id="y2025-h">2025</h2>
       <ol class="news-list">
@@ -80,36 +78,36 @@
       </ol>
     </section>
 
-    <div class="page-foot">
-      <p>The research behind the news is in the papers.</p>
-      <a class="arrow-link" href="../publications/">All papers <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-    </div>
+    <p class="lead">The research behind the news is in the <a href="../publications/">papers</a>.</p>
   </div>
 </main>
 
 <footer class="site-footer">
-  <div>
-    <h2>Contact</h2>
-    <ul>
-      <li><a href="mailto:maxwe128@umn.edu">maxwe128@umn.edu</a></li>
-      <li>Department of Psychology</li>
-      <li>University of Minnesota, Minneapolis</li>
-    </ul>
-  </div>
-  <div>
-    <h2>Links</h2>
-    <ul class="link-list">
-      <li><a href="https://scholar.google.com/citations?user=gxzXE7MAAAAJ&amp;hl=en"><svg class="icon" aria-hidden="true"><use href="#i-googlescholar"/></svg>Google Scholar</a></li>
-      <li><a href="https://orcid.org/0000-0003-1083-6277"><svg class="icon" aria-hidden="true"><use href="#i-orcid"/></svg>ORCID</a></li>
-      <li><a href="https://www.researchgate.net/profile/Maxwell-Elliott/"><svg class="icon" aria-hidden="true"><use href="#i-researchgate"/></svg>ResearchGate</a></li>
-      <li><a href="https://github.com/maxwellelliott"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a></li>
-      <li><a href="https://bsky.app/profile/maxwellelliott.bsky.social"><svg class="icon" aria-hidden="true"><use href="#i-bluesky"/></svg>Bluesky</a></li>
-      <li><a href="https://twitter.com/max12elliott"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>X (Twitter)</a></li>
-    </ul>
+  <div class="strand" aria-hidden="true"></div>
+  <div class="site-footer__cols">
+    <div>
+      <h2>Contact</h2>
+      <ul>
+        <li><a href="mailto:maxwe128@umn.edu">maxwe128@umn.edu</a></li>
+        <li>Department of Psychology</li>
+        <li>University of Minnesota, Minneapolis</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Links</h2>
+      <ul class="link-list">
+        <li><a href="https://scholar.google.com/citations?user=gxzXE7MAAAAJ&amp;hl=en"><svg class="icon" aria-hidden="true"><use href="#i-googlescholar"/></svg>Google Scholar</a></li>
+        <li><a href="https://orcid.org/0000-0003-1083-6277"><svg class="icon" aria-hidden="true"><use href="#i-orcid"/></svg>ORCID</a></li>
+        <li><a href="https://www.researchgate.net/profile/Maxwell-Elliott/"><svg class="icon" aria-hidden="true"><use href="#i-researchgate"/></svg>ResearchGate</a></li>
+        <li><a href="https://github.com/maxwellelliott"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a></li>
+        <li><a href="https://bsky.app/profile/maxwellelliott.bsky.social"><svg class="icon" aria-hidden="true"><use href="#i-bluesky"/></svg>Bluesky</a></li>
+        <li><a href="https://twitter.com/max12elliott"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>X (Twitter)</a></li>
+      </ul>
+    </div>
   </div>
   <div class="footer-base">
     <p>© 2026 Maxwell Elliott</p>
-    <a class="back-top" href="#top">Back to top <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <a href="#top">Back to top</a>
   </div>
 </footer>
 <script src="../assets/site.js"></script>
