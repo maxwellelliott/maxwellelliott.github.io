@@ -1,10 +1,10 @@
 """The home page picture: hills whose outlines are strands.
-Each line is one birth year, and its height is the rate of new dementia diagnoses at each age (see dementia.py).
+Each line is one birth year, and its height is the rate of new dementia diagnoses at each age (see cohorts.py).
 Left to right is age. Every line is a chain of neurons, and the cells along it are decoration."""
 import math, os, re
 import numpy as np
 from mtr_draw import *
-from dementia import rate
+from cohorts import rate, END
 from ends import end_strand
 class Bent(Pen):
     """A Pen whose straight rows follow a curve. x0 shifts the row, Y is the curve."""
@@ -47,17 +47,17 @@ def slices(kind, x, y, w):
         t = re.sub(r'(?<=[\d.])(\d*\.\d)\d+|(\.\d)\d+', lambda m: m[1] or m[2], t[t.index('>')+1:t.rindex('</svg>')])
         o += f'<svg x="{f(x+i*w*1.105)}" y="{y}" width="{w}" height="{f(w*116/144)}" viewBox="0 0 144 116" stroke="none">{t}</svg>'
     return o
-def hills(W=340, H=330, n=10, top=167, gap=15, lift=15.5, ink=MAROON, bg=PALE, sun='#ffffff', sunat=(.2, .19, 27), born=(1902, 1938), brains=None, ages=(40, 95), k=2):
+def hills(W=340, H=330, n=10, top=172, gap=15, lift=12.5, ink=MAROON, bg=PALE, sun='#ffffff', sunat=(.2, .19, 27), born=(1902, 1938), brains=None, ages=(40, 95), k=2):
     """n lines, from the oldest birth year at the back to the youngest at the front. lift = height of 1 new case per 100 people a year.
-    The study had not yet followed people born from 1932 past 85, so their lines end in dots there."""
+    A line turns to dots at the age its birth year had reached when the studies ended."""
     # brains = (color ending, x, y, width of one) puts the slices in place of the sun
     o = [f'<rect width="{W}" height="{H}" fill="{bg}"/>', slices(*brains) if brains else f'<circle cx="{f(W*sunat[0])}" cy="{f(H*sunat[1])}" r="{sunat[2]}" fill="{sun}" stroke="none"/>']
     xs = np.linspace(-6, W+6, 260); A = lambda x: ages[0]+x/W*(ages[1]-ages[0]); inv = lambda a: (a-ages[0])/(ages[1]-ages[0])*W
     for j in range(n):
         year = born[0]+(born[1]-born[0])*j/(n-1); base = top+j*gap; Y = lambda x, year=year, base=base: base-lift*float(rate(A(x), year))
         pts = 'L'.join(f(x)+' '+f(Y(x)) for x in xs); o.append(f'<path d="M{pts}L{W+6} {H+6}L-6 {H+6}z" fill="{bg}"/>')
-        end = inv(85) if year >= 1932 else W+8; X = (end+6)/2
+        end = min(inv(END-year), W+8); X = (end+6)/2
         p = Bent(ink, bg, Y, X-6); neurons(p, [(0, X, 1, cells(j, X))]); x = X+3.5
-        while year >= 1932 and X-6+x < W: p.dot(x, 0, .75); x += 3.6
+        while end < W and X-6+x < W: p.dot(x, 0, .75); x += 3.6
         o.append(p.finish())
     return svg(f'<g fill="none" stroke="{ink}" stroke-linecap="round" stroke-linejoin="round">'+''.join(o).replace('<rect ', '<rect stroke="none" ').replace(f'z" fill="{bg}"/>', f'z" fill="{bg}" stroke="none"/>')+'</g>', 0, 0, W, H, k)
