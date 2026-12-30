@@ -107,11 +107,11 @@
   holder.appendChild(title);
 })();
 
-// Papers page: an Altmetric attention score under each paper that has a DOI and has been mentioned
+// Home and papers pages: an Altmetric attention score under each paper that has a DOI and has been mentioned
 // somewhere. Altmetric's embed script draws its donut; we add the score as a label in the site's type.
 (function () {
-  if (!document.querySelector("[data-year-axis]")) return;
   var papers = document.querySelectorAll(".paper");
+  if (!papers.length) return;
   papers.forEach(function (p) {
     var link = p.querySelector('.paper__title a[href^="https://doi.org/"]');
     var venue = p.querySelector(".paper__venue");

@@ -231,9 +231,10 @@ h3 { font-size: 1.5rem; line-height: 1.12; }
 /* Altmetric score under a paper's venue (added by site.js) */
 .paper__altmetric { display: block; margin-top: 0.4rem; }
 .paper__altmetric:empty, .paper__altmetric[style*="none"] { display: none; }
-.paper__altmetric a { display: inline-flex !important; align-items: center; gap: 0.45rem; color: var(--quiet); }
+.paper__altmetric a { display: inline-flex !important; align-items: center; gap: 0.45rem; color: var(--quiet); text-decoration: none; }
 .paper__altmetric img { width: 1.25rem !important; height: 1.25rem !important; border-radius: 50%; }
-.paper__altmetric-label { font: 0.8125rem var(--sans); }
+.paper__altmetric-label { font: 600 0.875rem var(--sans); text-decoration: underline; text-decoration-color: var(--soft); text-underline-offset: 0.2em; }
+.paper__altmetric a:hover .paper__altmetric-label { color: var(--title); }
 .source-note { font-size: 1rem; color: var(--quiet); max-width: 44rem; }
 
 /* ---------- join ---------- */
