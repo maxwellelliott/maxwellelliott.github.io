@@ -1,18 +1,11 @@
-"""The shared banner: hills whose outlines are MTR strands.
-Each line is one calendar year. Its shape is the spread of ages at death at that year's US death rates
-(R package survival, table survexp.us). Left to right is age: methylation in youth, proteins in midlife, neurons in later life."""
-import math, re, os
+"""The home page picture: hills whose outlines are strands.
+Each line is one birth year, and its height is the rate of new dementia diagnoses at each age (see dementia.py).
+Left to right is age: DNA first, then methylation, proteins, neurons and cognitive testing. The details along a line are decoration."""
+import math, re
 import numpy as np
 from mtr_draw import *
-HERE = os.path.dirname(os.path.abspath(__file__))
-_a = np.load(os.path.join(HERE, 'lifespan_us_1940_2020.npy')).reshape(110, 2, 81, order='F')*365.25
-def spread(year):
-    d = 0
-    for s in (0, 1):
-        S = np.exp(-np.concatenate([[0], np.cumsum(_a[:, s, year-1940])])); d = d+(S[:-1]-S[1:])/2
-    d[0:2] = d[2]
-    for _ in range(3): d = np.convolve(np.pad(d, 2, 'edge'), [.1, .2, .4, .2, .1], 'valid')
-    return d
+from dementia import rate
+from ends import dna, testing, end_strand
 class Bent(Pen):
     """A Pen whose straight rows follow a curve. x0 shifts the row, Y is the curve."""
     def __init__(s, c, bg, Y, x0): super().__init__(c, bg); s.Y, s.x0 = Y, x0
@@ -45,28 +38,25 @@ def cells(j, X, ok=lambda v: True):
     while out and out[0][0] in 'SB': out.pop(0)
     while out and out[-1][0] in 'CBG': out.pop()
     return out
-def hills(W=340, H=330, n=17, top=112, gap=12.4, amp=78, ink=MAROON, bg=PALE, sun='#ffffff', sunat=(.2, .2, 27), first=1940, last=2020, k=2, ages=(5, 105), cuts=(37, 63), steep=.62, body=False):
+def hills(W=340, H=330, n=14, top=167, gap=11, lift=15.5, ink=MAROON, bg=PALE, sun='#ffffff', sunat=(.2, .19, 27), born=(1902, 1941), ages=(40, 95), cuts=(47.5, 57, 68, 82), k=2):
+    """n lines, from the oldest birth year at the back to the youngest at the front. lift = height of 1 new case per 100 people a year.
+    The study had not yet followed people born from 1932 past 85, so their lines end in dots there."""
     names = ['tau', 'gfap', 'synuclein', 'tdp43', 'nfl', 's100b']; o = [f'<rect width="{W}" height="{H}" fill="{bg}"/>', f'<circle cx="{f(W*sunat[0])}" cy="{f(H*sunat[1])}" r="{sunat[2]}" fill="{sun}"/>']
     xs = np.linspace(-6, W+6, 260); A = lambda x: ages[0]+x/W*(ages[1]-ages[0]); inv = lambda a: (a-ages[0])/(ages[1]-ages[0])*W
     for j in range(n):
-        d = spread(round(first+(last-first)*j/(n-1))); base = top+j*gap
-        Y = lambda x, d=d, base=base: base-amp*float(np.interp(A(x), np.arange(110)+.5, d))/.0365
+        year = born[0]+(born[1]-born[0])*j/(n-1); base = top+j*gap; Y = lambda x, year=year, base=base: base-lift*float(rate(A(x), year))
         pts = 'L'.join(f(x)+' '+f(Y(x)) for x in xs); o.append(f'<path d="M{pts}L{W+6} {H+6}L-6 {H+6}z" fill="{bg}"/>')
-        a, b = inv(cuts[0])+(j*23 % 17)-8, inv(cuts[1])+(j*31 % 19)-9; p = Bent(ink, bg, Y, 0)
-        p.line(-6, 0, a, 0, .95); x = 5+(j*13 % 11); i = 0
+        z, a, b, e = (inv(c)+(j*m % 13)-6 for c, m in zip(cuts, (17, 23, 31, 29))); end = W-1
+        if year >= 1932: end = inv(85); e = end-(38 if j % 2 else 44)*W/340
+        p = Bent(ink, bg, Y, 0); dna(p, -10+(j*7 % 5), z); p.line(z, 0, a, 0, .95); x = z+6; i = 0
         while x < a-5:                                    # methylation: sites drift from full to half with age
-            q = ((i*37+j*19) % 11)/11-.5; u = min(1, max(0, (x/a*.5+q*.35)*1.1)); p.site(x, 0, 1-u if i % 2 else u, 2.05); x += (6.2 if i % 2 == 0 else 15)+(i*29+j*7) % 7*.75; i += 1
+            q = ((i*37+j*19) % 11)/11-.5; u = min(1, max(0, ((x-z)/(a-z)*.5+q*.35)*1.1)); p.site(x, 0, 1-u if i % 2 else u, 2.05); x += (6.2 if i % 2 == 0 else 15)+(i*29+j*7) % 7*.75; i += 1
         o.append(p.finish()); X = (b-a)/2; p = Bent(ink, bg, Y, a+X); protein(p, names[j % 6], X, 0); o.append(p.finish())
-        X = (W+8-b)/2; p = Bent(ink, bg, Y, b+X); ok = lambda v: -1.05 < (Y(b+X+v+2)-Y(b+X+v-2))/4 < steep*.8
-        row = cells(j, X, ok)
+        X = (e-b)/2; p = Bent(ink, bg, Y, b+X); row = cells(j, X)
         if row: neurons(p, [(0, X, 1, row)])
         else: p.line(-X, 0, X, 0, .85); myelin(p, -X, 0, 1, 3, 2*X-2)
+        o.append(p.finish()); p = Bent(ink, bg, Y, 0); testing(p, e, end, 0, j*2); x = end+3.5
+        if year < 1932: p.line(end, 0, W+6, 0); x = W
+        while x < W: p.dot(x, 0, .75); x += 3.6
         o.append(p.finish())
-#; o.append(p.finish())
-    g = f'<g fill="none" stroke="{ink}" stroke-linecap="round" stroke-linejoin="round">'+''.join(o).replace('<rect ', '<rect stroke="none" ').replace(f'fill="{sun}"/>', f'fill="{sun}" stroke="none"/>', 1).replace(f'z" fill="{bg}"/>', f'z" fill="{bg}" stroke="none"/>')+'</g>'
-    return g if body else svg(g, 0, 0, W, H, k)
-if __name__ == '__main__':
-    os.makedirs('out', exist_ok=True); w = lambda n, s: (open(f'out/{n}.svg', 'w').write(s), print(n, len(s)))
-    w('hills_pink', hills()); w('hills_maroon', hills(ink=PALE, bg=MAROON, sun=GOLD)); w('hills_white', hills(ink=MAROON, bg='#ffffff', sun=PALE))
-    w('banner_maroon', hills(640, 200, 9, 92, 12.6, 66, PALE, MAROON, GOLD, (.13, .25, 22))); w('banner_pink', hills(640, 200, 9, 92, 12.6, 66, MAROON, PALE, '#ffffff', (.13, .25, 22)))
-    for k in ['methylation', 'neuron', 'cortex', 'cerebellum', *PROTEIN]: w('strand_'+k, strand(k)); w('strand_'+k+'_on-maroon', strand(k, PALE, MAROON))
+    return svg(f'<g fill="none" stroke="{ink}" stroke-linecap="round" stroke-linejoin="round">'+''.join(o).replace('<rect ', '<rect stroke="none" ').replace(f'fill="{sun}"/>', f'fill="{sun}" stroke="none"/>', 1).replace(f'z" fill="{bg}"/>', f'z" fill="{bg}" stroke="none"/>')+'</g>', 0, 0, W, H, k)

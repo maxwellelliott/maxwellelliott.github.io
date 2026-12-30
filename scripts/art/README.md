@@ -3,9 +3,12 @@
 `python3 scripts/art/draw.py assets/art` redraws every file in `assets/art`. It needs Python with numpy.
 
 - `mtr_draw.py` draws one straight strand: DNA methylation, a protein, or a row of neurons.
-- `hills.py` bends strands into the picture on the home page. Each line is one year, from 1940 at the back to 2020 at the
-  front, and its shape is the spread of ages at death at that year's US death rates. The details along each line are decoration.
-- `lifespan_us_1940_2020.npy` holds the death rates (110 ages, 2 sexes, 81 years), copied from the table `survexp.us` in the
-  R package [survival](https://cran.r-project.org/package=survival), version 3.8-13.
+- `ends.py` draws the DNA helix and the cognitive tests. The test items are invented; don't replace them with real ones.
+- `dementia.py` holds the counts from Table 2 of [Sullivan and colleagues, 2019](https://doi.org/10.1093/gerona/gly236) and fits a smooth
+  curve through them.
+- `us80.csv` counts Americans aged 80 and over, from the UN's World Population Prospects (2024), processed by
+  [Our World in Data](https://ourworldindata.org/grapher/population-by-five-year-age-group). The design page charts it.
+- `hills.py` bends the strands into the picture on the home page. Each line is one birth year, from 1902 at the back to 1941 at the
+  front, and its height is the fitted rate of new dementia cases at each age. The details along each line are decoration.
 
 Files ending in `-night` are for the dark theme.

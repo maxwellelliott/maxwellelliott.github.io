@@ -15,6 +15,7 @@ GitHub Pages serves, usually within a minute or two of a push.
 | `about/index.html` | About me (bio) |
 | `news/index.html` | Lab news |
 | `join/index.html` | Recruiting / how to join the lab |
+| `design/index.html` | Design, biology and credits (linked from the footer) |
 | `assets/site.css` | All styles, including dark mode |
 | `assets/art/` | The drawn hills and strands (made by `scripts/art/draw.py`) |
 | `assets/fonts/` | Frank Ruhl Libre, Alegreya Sans and Sometype Mono (SIL Open Font License) |
@@ -32,7 +33,7 @@ To add a page, copy an existing folder (e.g. `news/`), edit it, and add a link t
 header nav of every page.
 
 The header, nav and footer are repeated in each page's HTML, so a nav change has to be
-made in all five files.
+made in all six files.
 
 ## The look
 

@@ -45,7 +45,7 @@ paper's `https://doi.org/...` link so the sync recognizes it and Altmetric can f
 
 - Preview locally and click through every page you touched, in light and dark mode and at
   phone width.
-- If you changed the header or footer, make the same change in all five pages.
+- If you changed the header or footer, make the same change in all six pages.
 - Keep existing file paths in `files/` and `images/` stable; other sites may link to them.
 
 ## Undoing a change
