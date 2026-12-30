@@ -185,7 +185,7 @@ h3 { font-size: 1.4375rem; line-height: 1.2; }
 .chart .sim { stroke: var(--soft); stroke-opacity: 0.38; stroke-width: 1.3; }
 .chart .halo { stroke: var(--page); stroke-width: 9; }
 .chart .who { stroke-width: 3.5; }
-.chart .who--fast { stroke-width: 5; }
+.chart :is(.who--fast, .who--low) { stroke-width: 5; }
 .chart .lead { stroke: var(--soft); }
 .chart .site { fill: var(--gold); stroke: var(--title); stroke-width: 1.75; }
 .chart .stalk { stroke-width: 1.75; }
