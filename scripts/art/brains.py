@@ -22,7 +22,7 @@ def path(a0, y0, z, years):
     return P
 Z = 1.2816                                               # one person in ten is beyond this
 def figure():
-    W, H, L, R, T, B = 760, 800, 40, 146, 14, 306; x = lambda a: L+(a-50)/45*(W-L-R); y = lambda v: H-B-(v-4)/5.5*(H-T-B); o = []
+    W, H, L, R, T, B = 760, 700, 40, 146, 14, 36; x = lambda a: L+(a-50)/45*(W-L-R); y = lambda v: H-B-(v-4)/5.5*(H-T-B); o = []
     d = lambda P: 'M'+'L'.join(f'{x(a):.1f} {y(v):.1f}' for a, v in P)
     for v in range(4, 10): o.append(f'<path class="grid" d="M{L} {y(v):.1f}H{W-R}"/><text x="{L-10}" y="{y(v)+5:.1f}" text-anchor="end">{v}</text>')
     g = random.Random(7); n = 0
@@ -40,8 +40,5 @@ def figure():
     o.append(f'<circle class="site" cx="{x(70):.1f}" cy="{y(7.6):.1f}" r="7"/>')
     b = H-B; o.append(f'<path class="axis" d="M{L} {b}H{W-R}"/>')
     for a in range(50, 96, 10): o.append(f'<text x="{x(a):.1f}" y="{b+24}" text-anchor="middle">{"age 50" if a == 50 else a}</text>')
-    o.append(f'<text class="lab" x="{L}" y="{b+62}" style="fill: var(--title)">The ages each study covers</text>')
-    for i, (s, lo, hi, c) in enumerate(STUDIES):
-        q = b+112+i*52; o.append(f'<path class="span" d="M{x(lo):.1f} {q}H{x(hi):.1f}"/><circle class="first" cx="{x(lo):.1f}" cy="{q}" r="5"/><circle class="first" cx="{x(hi):.1f}" cy="{q}" r="5"/><text class="lab" x="{x(lo):.1f}" y="{q-12}">{s} <tspan class="n">{c:,} people</tspan></text>')
-    return f'<svg class="chart" viewBox="0 0 {W} {H}" role="img" aria-label="Simulated lines of hippocampus size from age 50 to 95. Three people start at the same size at 70. By 85 a slow-aging person has lost about {100*(1-ends[0][0][-1][1]/7.6):.0f} percent, a typical person {100*(1-ends[1][0][-1][1]/7.6):.0f} percent and a fast-aging person {100*(1-ends[2][0][-1][1]/7.6):.0f} percent. Below, the ages covered by four studies: VETSA, MCSA, ADNI and ROSMAP.">'+''.join(o)+'</svg>'
+    return f'<svg class="chart" viewBox="0 0 {W} {H}" role="img" aria-label="Simulated lines of hippocampus size from age 50 to 95. Three people start at the same size at 70. By 85 a slow-aging person has lost about {100*(1-ends[0][0][-1][1]/7.6):.0f} percent, a typical person {100*(1-ends[1][0][-1][1]/7.6):.0f} percent and a fast-aging person {100*(1-ends[2][0][-1][1]/7.6):.0f} percent.">'+''.join(o)+'</svg>'
 if __name__ == '__main__': print(figure())

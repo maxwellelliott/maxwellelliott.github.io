@@ -188,8 +188,6 @@ h3 { font-size: 1.4375rem; line-height: 1.2; }
 .chart .who--fast { stroke-width: 5; }
 .chart .lead { stroke: var(--soft); }
 .chart .site { fill: var(--gold); stroke: var(--title); stroke-width: 1.75; }
-.chart .span { stroke-width: 3; }
-.chart .n { font-weight: 400; fill: var(--quiet); }
 .chart .stalk { stroke-width: 1.75; }
 .chart .phos { fill: var(--gold); stroke: var(--title); stroke-width: 1.75; }
 .chart .whisk { stroke-width: 2; }
