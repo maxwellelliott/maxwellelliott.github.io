@@ -10,5 +10,6 @@
   [Our World in Data](https://ourworldindata.org/grapher/population-by-five-year-age-group). The design page charts it.
 - `hills.py` bends the strands into the picture on the home page. Each line is one birth year, from 1902 at the back to 1941 at the
   front, and its height is the fitted rate of new dementia cases at each age. The details along each line are decoration.
+- `brains.py` prints the simulated figure in "Go big". It holds group averages only. Never put any person's real data in this repo.
 
 Files ending in `-night` are for the dark theme.
