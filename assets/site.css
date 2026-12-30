@@ -29,6 +29,7 @@
   --synuclein: url(art/strand-synuclein.svg);
   --gfap: url(art/strand-gfap.svg);
   --dna: url(art/strand-dna.svg);
+  --brains: url(art/brains.svg);
   --testing: url(art/strand-testing.svg);
 
   --serif: "Frank Ruhl Libre", Georgia, serif;
@@ -47,7 +48,7 @@
     --hills: url(art/hills-night.svg);
     --methylation: url(art/strand-methylation-night.svg); --neuron: url(art/strand-neuron-night.svg);
     --cerebellum: url(art/strand-cerebellum-night.svg); --tau: url(art/strand-tau-night.svg);
-    --synuclein: url(art/strand-synuclein-night.svg); --gfap: url(art/strand-gfap-night.svg); --dna: url(art/strand-dna-night.svg); --testing: url(art/strand-testing-night.svg);
+    --synuclein: url(art/strand-synuclein-night.svg); --gfap: url(art/strand-gfap-night.svg); --dna: url(art/strand-dna-night.svg); --brains: url(art/brains-night.svg); --testing: url(art/strand-testing-night.svg);
   }
 }
 :root[data-theme="dark"] {
@@ -57,7 +58,7 @@
   --hills: url(art/hills-night.svg);
   --methylation: url(art/strand-methylation-night.svg); --neuron: url(art/strand-neuron-night.svg);
   --cerebellum: url(art/strand-cerebellum-night.svg); --tau: url(art/strand-tau-night.svg);
-  --synuclein: url(art/strand-synuclein-night.svg); --gfap: url(art/strand-gfap-night.svg); --dna: url(art/strand-dna-night.svg); --testing: url(art/strand-testing-night.svg);
+  --synuclein: url(art/strand-synuclein-night.svg); --gfap: url(art/strand-gfap-night.svg); --dna: url(art/strand-dna-night.svg); --brains: url(art/brains-night.svg); --testing: url(art/strand-testing-night.svg);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -130,6 +131,7 @@ h3 { font-size: 1.4375rem; line-height: 1.2; }
 .hills { position: relative; }
 .hills span { position: absolute; left: 1.25rem; font: 0.8125rem/1 var(--mono); color: var(--title); }
 .hills span:first-child { bottom: 51.2%; }
+.hills .stage { top: 23.4%; left: var(--at); transform: translateX(-50%); }
 .hills span:last-child { top: 95.6%; }
 .ages { position: relative; height: 2.1rem; font: 0.8125rem/1 var(--mono); color: var(--quiet); }
 .ages span { position: absolute; top: 0.6rem; left: var(--at); transform: translateX(-50%); }
@@ -292,6 +294,10 @@ h3 { font-size: 1.4375rem; line-height: 1.2; }
 .cells svg { height: 6.5rem; width: 100%; margin-bottom: 0.75rem; fill: var(--soft); }
 .cells h3, .specimens h3 { font-size: 1.3125rem; }
 .cells p { font-size: 1.0625rem; line-height: 1.4; margin-top: 0.25rem; }
+.slices { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; margin-top: 2rem; }
+.slice { aspect-ratio: 142 / 116; margin-bottom: 0.9rem; background: var(--brains) calc(var(--i) * 100% / 3) 0 / calc(604 / 142 * 100%) auto no-repeat; }
+.slices h3 { font-size: 1.3125rem; }
+.slices p { font-size: 1.0625rem; line-height: 1.4; margin-top: 0.25rem; }
 .credits { border-top: 1px solid var(--title); margin-top: 1.5rem; }
 .credits > div { display: grid; grid-template-columns: 12rem minmax(0, 44rem); gap: 0.25rem 2rem; padding: 1rem 0; border-bottom: 1px solid var(--line); }
 .credits dt { font: 700 1.1875rem/1.3 var(--serif); color: var(--title); }
@@ -352,6 +358,7 @@ h3 { font-size: 1.4375rem; line-height: 1.2; }
   .site-footer__cols { grid-template-columns: minmax(0, 1fr); }
   .link-list { grid-template-columns: repeat(2, max-content); }
   .hills span { font-size: 0.6875rem; }
+  .slices { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.25rem; }
   .specimens, .credits > div, #testing .credits > div { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }

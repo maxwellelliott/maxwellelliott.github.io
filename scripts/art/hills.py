@@ -1,7 +1,7 @@
 """The home page picture: hills whose outlines are strands.
 Each line is one birth year, and its height is the rate of new dementia diagnoses at each age (see dementia.py).
 Left to right is age: DNA first, then methylation, proteins, neurons and cognitive testing. The details along a line are decoration."""
-import math, re
+import math, os, re
 import numpy as np
 from mtr_draw import *
 from dementia import rate
@@ -38,10 +38,20 @@ def cells(j, X, ok=lambda v: True):
     while out and out[0][0] in 'SB': out.pop(0)
     while out and out[-1][0] in 'CBG': out.pop()
     return out
-def hills(W=340, H=330, n=14, top=167, gap=11, lift=15.5, ink=MAROON, bg=PALE, sun='#ffffff', sunat=(.2, .19, 27), born=(1902, 1941), ages=(40, 95), cuts=(47.5, 57, 68, 82), k=2):
+STAGES = ('young', 'midlife', 'older', 'dementia')
+def slices(kind, x, y, w):
+    """Four coronal brain slices in a row (made by slices.py). The wider gap marks dementia as a disease, not the last age."""
+    o = ''
+    for i, n in enumerate(STAGES):
+        t = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'slices', f'brain_{n}_{kind}.svg')).read(); t = re.sub(r'<title>.*?</title>|<metadata.*?</metadata>', '', t, flags=re.S)
+        t = re.sub(r'(?<=[\d.])(\d*\.\d)\d+|(\.\d)\d+', lambda m: m[1] or m[2], t[t.index('>')+1:t.rindex('</svg>')])
+        o += f'<svg x="{f(x+i*w*1.06+(w*.12 if i == 3 else 0))}" y="{y}" width="{w}" height="{f(w*116/142)}" viewBox="0 0 142 116" stroke="none">{t}</svg>'
+    return o
+def hills(W=340, H=330, n=14, top=167, gap=11, lift=15.5, ink=MAROON, bg=PALE, sun='#ffffff', sunat=(.2, .19, 27), born=(1902, 1941), brains=None, ages=(40, 95), cuts=(47.5, 57, 68, 82), k=2):
     """n lines, from the oldest birth year at the back to the youngest at the front. lift = height of 1 new case per 100 people a year.
     The study had not yet followed people born from 1932 past 85, so their lines end in dots there."""
-    names = ['tau', 'gfap', 'synuclein', 'tdp43', 'nfl', 's100b']; o = [f'<rect width="{W}" height="{H}" fill="{bg}"/>', f'<circle cx="{f(W*sunat[0])}" cy="{f(H*sunat[1])}" r="{sunat[2]}" fill="{sun}"/>']
+    # brains = (color ending, x, y, width of one) puts the slices in place of the sun
+    names = ['tau', 'gfap', 'synuclein', 'tdp43', 'nfl', 's100b']; o = [f'<rect width="{W}" height="{H}" fill="{bg}"/>', slices(*brains) if brains else f'<circle cx="{f(W*sunat[0])}" cy="{f(H*sunat[1])}" r="{sunat[2]}" fill="{sun}" stroke="none"/>']
     xs = np.linspace(-6, W+6, 260); A = lambda x: ages[0]+x/W*(ages[1]-ages[0]); inv = lambda a: (a-ages[0])/(ages[1]-ages[0])*W
     for j in range(n):
         year = born[0]+(born[1]-born[0])*j/(n-1); base = top+j*gap; Y = lambda x, year=year, base=base: base-lift*float(rate(A(x), year))
@@ -59,4 +69,4 @@ def hills(W=340, H=330, n=14, top=167, gap=11, lift=15.5, ink=MAROON, bg=PALE, s
         if year < 1932: p.line(end, 0, W+6, 0); x = W
         while x < W: p.dot(x, 0, .75); x += 3.6
         o.append(p.finish())
-    return svg(f'<g fill="none" stroke="{ink}" stroke-linecap="round" stroke-linejoin="round">'+''.join(o).replace('<rect ', '<rect stroke="none" ').replace(f'fill="{sun}"/>', f'fill="{sun}" stroke="none"/>', 1).replace(f'z" fill="{bg}"/>', f'z" fill="{bg}" stroke="none"/>')+'</g>', 0, 0, W, H, k)
+    return svg(f'<g fill="none" stroke="{ink}" stroke-linecap="round" stroke-linejoin="round">'+''.join(o).replace('<rect ', '<rect stroke="none" ').replace(f'z" fill="{bg}"/>', f'z" fill="{bg}" stroke="none"/>')+'</g>', 0, 0, W, H, k)
