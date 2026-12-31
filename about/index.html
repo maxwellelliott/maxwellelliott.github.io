@@ -6,9 +6,8 @@
   <title>About me · Maxwell Elliott</title>
   <meta name="description" content="About Maxwell Elliott, Assistant Professor of Psychology at the University of Minnesota: background, training and research.">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:wght@400;600;700;750&display=swap">
+  <link rel="preload" href="../assets/fonts/sofia-sans-condensed.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/sofia-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/site.css">
   <script>
     document.documentElement.classList.add("js");
@@ -57,60 +56,71 @@
 </header>
 
 <main id="main">
-  <div class="page-head">
-    <div class="title-block ruled">
-      <h1>About me</h1>
+  <section class="section person" aria-labelledby="about-h">
+    <img src="../images/max-elliott.jpg" alt="Max Elliott" width="500" height="500">
+    <div class="words">
+      <h1 id="about-h">Max Elliott, Ph.D.</h1>
+      <p class="mono">Assistant Professor, Department of Psychology</p>
+      <ul class="person__links">
+        <li><a href="https://scholar.google.com/citations?user=gxzXE7MAAAAJ&amp;hl=en">Google Scholar</a></li>
+        <li><a href="../files/CV_MaxElliott_261015.pdf">CV</a></li>
+      </ul>
+      <p>Max is an Assistant Professor in the Department of Psychology at the University of Minnesota. His primary affiliation is with the Clinical Science and Psychopathology Research Program (CSPR). He also has a secondary affiliation with the Personality, Individual Differences, and Behavior Genetics (PIB) program.</p>
+      <p>Before his current position, Max received a BS in psychology from the University of Minnesota. He then spent two years working as a research fellow in the intramural research program at the National Institute of Mental Health in Bethesda, MD. Afterwards, Max received a PhD in Clinical Psychology at Duke University, where he worked with Ahmad Hariri, Terrie Moffitt, and Avshalom Caspi. Max then completed his clinical internship at McLean Hospital and worked for three years as a postdoctoral fellow with Randy Buckner at Harvard University.</p>
+      <p>Outside of science, Max loves to travel, explore new restaurants, and play pickup basketball.</p>
     </div>
-  </div>
+  </section>
 
-  <div class="page-body">
-    <div class="people">
-        <article class="person person--lead">
-          <figure class="person__photo ruled">
-            <img src="https://elliottlab.psych.umn.edu/sites/elliottlab.psych.umn.edu/files/2025-09/ElliottMaxwell_2025_5941_preferred_500x500.jpg" alt="Max Elliott" width="500" height="500" loading="lazy">
-          </figure>
-          <div class="person__text">
-            <h3>Max Elliott, Ph.D.</h3>
-            <p class="person__role mono">Assistant Professor · Department of Psychology</p>
-            <ul class="person__links">
-              <li><a href="https://scholar.google.com/citations?user=gxzXE7MAAAAJ&amp;hl=en">Google Scholar <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></li>
-            </ul>
-            <p>Max is an Assistant Professor in the Department of Psychology at the University of Minnesota. His primary affiliation is with the Clinical Science and Psychopathology Research Program (CSPR). He also has a secondary affiliation with the Personality, Individual Differences, and Behavior Genetics (PIB) program.</p>
-            <p>Before his current position, Max received a BS in psychology from the University of Minnesota. He then spent two years working as a research assistant in the intramural research program at the National Institute of Mental Health in Bethesda, MD. Afterwards, Max received a PhD in Clinical Psychology at Duke University, where he worked with Ahmad Hariri, Terrie Moffitt, and Avshalom Caspi. Max then completed his clinical internship at McLean Hospital and worked for three years as a postdoctoral fellow with Randy Buckner at Harvard University.</p>
-            <p>Outside of science, Max loves to travel, explore new restaurants, and play pickup basketball.</p>
-          </div>
-        </article>
-    </div>
+  <section class="section" aria-labelledby="path-h">
+    <div class="strand" style="--strand: var(--dna)" aria-hidden="true"></div>
+    <h2 id="path-h">Path so far</h2>
+    <!-- One stop per line, oldest first. Dates are from the CV. -->
+    <ol class="path">
+      <li><span class="mono">2011–2014</span><b>University of Minnesota</b>B.S., Psychology</li>
+      <li><span class="mono">2014–2016</span><b>National Institute of Mental Health</b>Research fellow</li>
+      <li><span class="mono">2016–2022</span><b>Duke University</b>Ph.D., Clinical Psychology</li>
+      <li><span class="mono">2021–2022</span><b>McLean Hospital</b>Clinical internship</li>
+      <li><span class="mono">2022–2025</span><b>Harvard University</b>Postdoctoral fellow</li>
+      <li><span class="mono">2025–</span><b>University of Minnesota</b>Assistant Professor</li>
+    </ol>
+  </section>
 
-    <div class="page-foot">
-      <p>For the lab’s members and projects, see the <a href="https://elliottlab.psych.umn.edu/">Elliott Lab website</a>.</p>
-    </div>
-  </div>
+  <section class="section" aria-labelledby="lab-h">
+    <div class="strand" style="--strand: var(--testing)" aria-hidden="true"></div>
+    <h2 id="lab-h">The lab</h2>
+    <p class="lead">For the lab’s members and projects, see the <a href="https://elliottlab.psych.umn.edu/">Elliott Lab website</a>.</p>
+    <a class="lab-name" href="https://elliottlab.psych.umn.edu/" aria-label="Elliott Lab website"></a>
+  </section>
 </main>
 
 <footer class="site-footer">
-  <div>
-    <h2>Contact</h2>
-    <ul>
-      <li><a href="mailto:maxwe128@umn.edu">maxwe128@umn.edu</a></li>
-      <li>Department of Psychology</li>
-      <li>University of Minnesota, Minneapolis</li>
-    </ul>
-  </div>
-  <div>
-    <h2>Links</h2>
-    <ul class="link-list">
-      <li><a href="https://scholar.google.com/citations?user=gxzXE7MAAAAJ&amp;hl=en"><svg class="icon" aria-hidden="true"><use href="#i-googlescholar"/></svg>Google Scholar</a></li>
-      <li><a href="https://orcid.org/0000-0003-1083-6277"><svg class="icon" aria-hidden="true"><use href="#i-orcid"/></svg>ORCID</a></li>
-      <li><a href="https://www.researchgate.net/profile/Maxwell-Elliott/"><svg class="icon" aria-hidden="true"><use href="#i-researchgate"/></svg>ResearchGate</a></li>
-      <li><a href="https://github.com/maxwellelliott"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a></li>
-      <li><a href="https://bsky.app/profile/maxwellelliott.bsky.social"><svg class="icon" aria-hidden="true"><use href="#i-bluesky"/></svg>Bluesky</a></li>
-      <li><a href="https://twitter.com/max12elliott"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>X (Twitter)</a></li>
-    </ul>
+  <div class="strand" aria-hidden="true"></div>
+  <div class="site-footer__cols">
+    <div>
+      <h2>Contact</h2>
+      <ul>
+        <li><a href="mailto:maxwe128@umn.edu">maxwe128@umn.edu</a></li>
+        <li>Department of Psychology</li>
+        <li>University of Minnesota, Minneapolis</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Links</h2>
+      <ul class="link-list">
+        <li><a href="https://scholar.google.com/citations?user=gxzXE7MAAAAJ&amp;hl=en"><svg class="icon" aria-hidden="true"><use href="#i-googlescholar"/></svg>Google Scholar</a></li>
+        <li><a href="https://orcid.org/0000-0003-1083-6277"><svg class="icon" aria-hidden="true"><use href="#i-orcid"/></svg>ORCID</a></li>
+        <li><a href="https://www.researchgate.net/profile/Maxwell-Elliott/"><svg class="icon" aria-hidden="true"><use href="#i-researchgate"/></svg>ResearchGate</a></li>
+        <li><a href="https://github.com/maxwellelliott"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a></li>
+        <li><a href="https://bsky.app/profile/maxwellelliott.bsky.social"><svg class="icon" aria-hidden="true"><use href="#i-bluesky"/></svg>Bluesky</a></li>
+        <li><a href="https://twitter.com/max12elliott"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>X (Twitter)</a></li>
+      </ul>
+    </div>
+    <a class="lab-initials" href="https://elliottlab.psych.umn.edu/" aria-label="Elliott Lab website"></a>
   </div>
   <div class="footer-base">
     <p>© 2026 Maxwell Elliott</p>
-    <a class="back-top" href="#top">Back to top <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <a href="../design/">Design and credits</a>
+    <a href="#top">Back to top</a>
   </div>
 </footer>
 <script src="../assets/site.js"></script>

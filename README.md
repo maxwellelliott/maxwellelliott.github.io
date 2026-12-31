@@ -15,8 +15,11 @@ GitHub Pages serves, usually within a minute or two of a push.
 | `about/index.html` | About me (bio) |
 | `news/index.html` | Lab news |
 | `join/index.html` | Recruiting / how to join the lab |
+| `design/index.html` | Design, biology and credits (linked from the footer) |
 | `assets/site.css` | All styles, including dark mode |
-| `assets/site.js` | Dark-mode switch, phone menu, papers chart, Altmetric scores |
+| `assets/art/` | The drawn hills and strands (made by `scripts/art/draw.py`) |
+| `assets/fonts/` | Sofia Sans and Sofia Sans Condensed (SIL Open Font License) |
+| `assets/site.js` | Dark-mode switch, phone menu, papers dot chart, Altmetric scores |
 | `images/` | Images hosted on this site (e.g. `headshot.jpeg`) |
 | `files/` | PDFs (old CV links point here, so keep these paths stable) |
 | `favicon.svg` | Browser tab icon |
@@ -30,7 +33,13 @@ To add a page, copy an existing folder (e.g. `news/`), edit it, and add a link t
 header nav of every page.
 
 The header, nav and footer are repeated in each page's HTML, so a nav change has to be
-made in all five files.
+made in all six files.
+
+## The look
+
+White pages, maroon titles and rules, and small drawn details from the lab's science. Each section opens with a strand:
+`<div class="strand" style="--strand: var(--neuron)" aria-hidden="true"></div>`. The choices are `methylation`, `neuron`,
+`cerebellum`, `tau`, `synuclein` and `gfap`. Colors and fonts are set once, at the top of `assets/site.css`.
 
 ## Papers page: ORCID sync and Altmetric
 
@@ -80,6 +89,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the edit → review → publish workf
 
 - Until October 2026 the site was built with the academicpages Jekyll template. That
   version is preserved on the `legacy-site` branch if anything needs to be recovered.
-- The current design was built by GitHub user `MantisTMD1` in
+- The December 2026 redesign kept the pages and changed the look.
+- The October 2026 design was built by GitHub user `MantisTMD1` in
   `MantisTMD1/maxwell-elliott-site` and merged in with its commit history intact. This repo
   is now the single place the site lives; make new changes here.
