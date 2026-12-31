@@ -10,6 +10,7 @@
   [Our World in Data](https://ourworldindata.org/grapher/population-by-five-year-age-group). The design page charts it.
 - `hills.py` bends rows of neurons into the picture on the home page. Each line is one birth year, from 1902 at the back to 1938 at the
   front, and its height is the combined rate of new dementia cases at each age. The cells along each line are decoration.
+- `bridge.py` draws the Stone Arch Bridge and downtown Minneapolis for the Join page.
 - `slices.py` draws the cartoon brain slices (needs shapely). Its output in `slices/` is read by `hills.py` and `draw.py`.
 - `brains.py` prints the simulated figure in "Go big". It holds group averages only. Never put any person's real data in this repo.
 - `logo/` holds the Elliott Lab logo. `draw.py` recolors it for each background and makes the browser icon from the plain version.

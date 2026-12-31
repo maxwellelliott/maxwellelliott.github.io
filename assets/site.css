@@ -20,7 +20,7 @@
   --gold: #c5a14e;      /* small accents, never text */
   --maroon: #7a0019;    /* footer and buttons, the same in both themes */
 
-  --hills: url(art/hills.svg);
+  --hills: url(art/hills.svg); --bridge: url(art/bridge.svg);
   --methylation: url(art/strand-methylation.svg);
   --neuron: url(art/strand-neuron.svg);
   --cerebellum: url(art/strand-cerebellum.svg);
@@ -43,7 +43,7 @@
     color-scheme: dark;
     --page: #1c0d11; --ink: #f1e6e8; --quiet: #c4a9ae; --title: #efc3cb; --soft: #a8707b;
     --line: #47292f; --tint: #2d171c; --panel: #7a0019;
-    --hills: url(art/hills-night.svg);
+    --hills: url(art/hills-night.svg); --bridge: url(art/bridge-night.svg);
     --methylation: url(art/strand-methylation-night.svg); --neuron: url(art/strand-neuron-night.svg);
     --cerebellum: url(art/strand-cerebellum-night.svg); --tau: url(art/strand-tau-night.svg);
     --synuclein: url(art/strand-synuclein-night.svg); --gfap: url(art/strand-gfap-night.svg); --dna: url(art/strand-dna-night.svg); --brains: url(art/brains-night.svg); --lab-name: url(art/lab-name-night.svg); --testing: url(art/strand-testing-night.svg);
@@ -53,7 +53,7 @@
   color-scheme: dark;
   --page: #1c0d11; --ink: #f1e6e8; --quiet: #c4a9ae; --title: #efc3cb; --soft: #a8707b;
   --line: #47292f; --tint: #2d171c; --panel: #7a0019;
-  --hills: url(art/hills-night.svg);
+  --hills: url(art/hills-night.svg); --bridge: url(art/bridge-night.svg);
   --methylation: url(art/strand-methylation-night.svg); --neuron: url(art/strand-neuron-night.svg);
   --cerebellum: url(art/strand-cerebellum-night.svg); --tau: url(art/strand-tau-night.svg);
   --synuclein: url(art/strand-synuclein-night.svg); --gfap: url(art/strand-gfap-night.svg); --dna: url(art/strand-dna-night.svg); --brains: url(art/brains-night.svg); --lab-name: url(art/lab-name-night.svg); --testing: url(art/strand-testing-night.svg);
@@ -134,8 +134,8 @@ h3 { font-size: 1.5rem; line-height: 1.12; }
 .ages { position: relative; height: 2.1rem; font: 0.9375rem/1 var(--sans); color: var(--quiet); }
 .ages span { position: absolute; top: 0.6rem; left: var(--at); transform: translateX(-50%); }
 .caption { font-size: 0.9375rem; line-height: 1.4; color: var(--quiet); max-width: 40rem; padding-right: 1.25rem; }
-.photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 60% 50%; }
-.photo .caption { margin-top: 0.6rem; }
+.city { aspect-ratio: 340 / 330; background: var(--panel) var(--bridge) center / cover no-repeat; }
+.city + .caption { margin-top: 0.6rem; }
 
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem 1.75rem; margin-top: 1.9rem; }
 .button {
@@ -366,4 +366,4 @@ h3 { font-size: 1.5rem; line-height: 1.12; }
   .specimens, .credits > div, #testing .credits > div { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
-@media print { .site-header, .site-footer, .actions, .hills, .ages { display: none; } body { font-size: 10.5pt; } }
+@media print { .site-header, .site-footer, .actions, .hills, .city, .ages { display: none; } body { font-size: 10.5pt; } }

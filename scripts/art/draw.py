@@ -2,6 +2,7 @@
 import sys, os, re
 HERE = os.path.dirname(os.path.abspath(__file__))
 from hills import *
+from bridge import bridge
 out = sys.argv[1]; os.makedirs(out, exist_ok=True)
 W = 590; X = W/2-.6
 def row(kind, c, bg):
@@ -14,6 +15,7 @@ for k in ('dna', 'methylation', 'neuron', 'testing', 'cerebellum', 'tau', 'synuc
     w('strand-'+k, row(k, SOFT, '#ffffff')); w('strand-'+k+'-night', row(k, '#a8707b', NIGHT))
 w('strand-footer', row('neuron', PALE, MAROON))
 w('hills', hills(brains=('on-pink', 17, 15, 76))); w('hills-night', hills(ink=PALE, bg=MAROON, brains=('gold', 17, 15, 76)))
+w('bridge', bridge(PALE, MAROON, SOFT, '#ffffff', MAROON, SOFT, GOLD)); w('bridge-night', bridge(MAROON, PALE, SOFT, '#f3ecdc', PALE, SOFT, GOLD))
 # the Elliott Lab logo, recolored for each background
 def logo(name, ink, bg): return open(os.path.join(HERE, 'logo', name+'.svg')).read().replace('#ffffff', '@').replace(MAROON, ink).replace('@', bg)
 w('lab-name', logo('full_name', MAROON, '#ffffff')); w('lab-name-night', logo('full_name', '#f3d9de', NIGHT)); w('lab-initials-footer', logo('initials', '#ffffff', MAROON))
