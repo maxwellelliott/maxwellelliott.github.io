@@ -205,6 +205,11 @@ h3 { font-size: 1.5rem; line-height: 1.12; }
 .paper__title { font: 600 1.375rem/1.2 var(--head); }
 .paper__title a { color: var(--ink); text-decoration-color: var(--soft); }
 .paper__title a:hover { color: var(--title); }
+.paper__authors { font-size: 1rem; line-height: 1.4; color: var(--quiet); }
+/* title above authors, with the venue beside both */
+.year-group .paper:has(.paper__authors) { grid-template-rows: auto 1fr; }
+.year-group .paper__authors + .paper__venue { grid-column: 2; grid-row: 1 / span 2; }
+.paper__authors b { color: var(--ink); }
 .paper__venue { font-size: 1.0625rem; line-height: 1.35; }
 .paper__venue .mono { display: block; font-size: 0.8125rem; margin-top: 0.15rem; overflow-wrap: anywhere; }
 
@@ -348,6 +353,7 @@ h3 { font-size: 1.5rem; line-height: 1.12; }
   .site-nav ul { flex-direction: column; align-items: flex-start; gap: 0; }
   .site-nav a { min-height: 2.75rem; font-size: 1.0625rem; }
   .paper, .year-group .paper { grid-template-columns: minmax(0, 1fr); }
+  .year-group .paper__authors + .paper__venue { grid-column: auto; grid-row: auto; }
   .year-group, .news-item { grid-template-columns: minmax(0, 1fr); }
   .strand + .year-group .paper:first-child, .strand + .year-group .news-item:first-child { padding-top: 0.6rem; }
   .year-group[data-year] .paper:first-child { padding-top: 0.6rem; }

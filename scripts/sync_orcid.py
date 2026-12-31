@@ -7,6 +7,10 @@ Run weekly by .github/workflows/orcid-sync.yml, or by hand from the repo root:
 It only ever adds papers (or swaps a preprint for its published version); it never deletes
 anything, because the page also lists papers that aren't in ORCID. ORCID entries that should
 stay off the page go in scripts/orcid-skip.txt, one DOI per line.
+
+Authors come from Crossref, the registry that publishers send their author lists to. Any paper
+on the page without an author line gets one, so a line edited by hand is never overwritten.
+Crossref doesn't say who is a co-first author: add those asterisks to the page by hand.
 """
 
 import html
@@ -14,6 +18,9 @@ import json
 import os
 import re
 import sys
+import time
+import urllib.error
+import urllib.parse
 import urllib.request
 
 ORCID_ID = "0000-0003-1083-6277"
@@ -87,6 +94,66 @@ def entry(work):
     )
 
 
+def fetch_authors(doi):
+    """Author names as the publisher registered them: [(given, family), ...]. Leaves out group names."""
+    url = "https://api.crossref.org/works/" + urllib.parse.quote(doi, safe="/")
+    for wait in (5, 20, None):
+        try:
+            with urllib.request.urlopen(url, timeout=30) as r:
+                data = json.load(r)["message"]
+            break
+        except urllib.error.HTTPError as err:
+            if err.code != 429 or wait is None:
+                raise
+            time.sleep(wait)
+    return [(a.get("given", ""), a["family"]) for a in data.get("author", []) if a.get("family")]
+
+
+def short_name(given, family):
+    """Maxwell L. / Elliott -> Elliott ML, as in Max's CV."""
+    if family.lower() == "elliott" and given[:1].upper() == "M":
+        return "Elliott ML"  # some journals leave out the middle initial
+    middle = re.match(r"((?:[A-Z]\. ?)+)(?=[A-Z][a-z])", family)  # a middle initial filed with the last name
+    if middle:
+        given, family = f"{given} {middle.group(1)}", family[middle.end():]
+    initials = "".join(w[0].upper() for w in re.split(r"[\s.\-\u2010-\u2015]+", given) if w)
+    return f"{family} {initials}".strip().replace("'", "’")
+
+
+def author_line(authors):
+    """Up to eight authors in full. Longer lists show the first six, the last, and always Max, in bold."""
+    names = [html.escape(short_name(*a), quote=False) for a in authors]
+    max_at = [i for i, name in enumerate(names) if name == "Elliott ML"]
+    for i in max_at:
+        names[i] = f"<b>{names[i]}</b>"
+    keep = range(len(names)) if len(names) <= 8 else sorted({*range(6), *max_at, len(names) - 1})
+    out, last = [], -1
+    for i in keep:
+        if i > last + 1:
+            out.append("…")
+        out.append(names[i])
+        last = i
+    return ", ".join(out)
+
+
+def add_authors(page):
+    """Give every paper without an author line one, under its title. Returns the page and any problems."""
+    problems = []
+    for e in page_entries(page):
+        if not e["doi"] or 'class="paper__authors"' in e["block"]:
+            continue
+        try:
+            line = author_line(fetch_authors(e["doi"]))
+            if "<b>" not in line:
+                raise ValueError("Max isn't in the author list")
+        except (OSError, ValueError, KeyError) as err:  # try again next week
+            problems.append(f"No authors added for {e['doi']}: {err}")
+            continue
+        new = e["block"].replace('            <p class="paper__venue">', f'            <p class="paper__authors">{line}</p>\n            <p class="paper__venue">', 1)
+        page = page.replace(e["block"], new, 1)
+    return page, problems
+
+
 def page_entries(page):
     """Each paper on the page: its full <li> text, DOI (lowercase, or None) and normalized title."""
     out = []
@@ -156,6 +223,9 @@ def main():
             continue
         page = insert(page, work)
         report.append(f"Added: {work['title']} ({work['year']}, {work['doi']})")
+
+    page, problems = add_authors(page)
+    report += problems
 
     # Keep the paper counts in the page intro and on the home page in step with the list.
     total = len(page_entries(page))
