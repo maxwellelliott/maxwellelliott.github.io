@@ -3,7 +3,6 @@ import sys, os, re
 HERE = os.path.dirname(os.path.abspath(__file__))
 from hills import *
 from bridge import bridge
-from icon import icon
 out = sys.argv[1]; os.makedirs(out, exist_ok=True)
 W = 590; X = W/2-.6
 def row(kind, c, bg):
@@ -20,5 +19,4 @@ w('bridge', bridge(PALE, MAROON, SOFT, '#ffffff', MAROON, SOFT, GOLD)); w('bridg
 # the Elliott Lab logo, recolored for each background
 def logo(name, ink, bg): return open(os.path.join(HERE, 'logo', name+'.svg')).read().replace('#ffffff', '@').replace(MAROON, ink).replace('@', bg)
 w('lab-name', logo('full_name', MAROON, '#ffffff')); w('lab-name-night', logo('full_name', '#f3d9de', NIGHT)); w('lab-initials-footer', logo('initials', '#ffffff', MAROON))
-open(os.path.join(out, '..', '..', 'favicon.svg'), 'w').write(icon())
 for a, b in (('brains', 'brains_panel'), ('brains-night', 'brains_panel_dark')): w(a, re.sub(r'<metadata.*?</metadata>', '', open(os.path.join(HERE, 'slices', b+'.svg')).read(), flags=re.S))
