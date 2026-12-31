@@ -10,6 +10,7 @@ stay off the page go in scripts/orcid-skip.txt, one DOI per line.
 
 Authors come from Crossref, the registry that publishers send their author lists to. Any paper
 on the page without an author line gets one, so a line edited by hand is never overwritten.
+Crossref doesn't say who is a co-first author: add those asterisks to the page by hand.
 """
 
 import html
