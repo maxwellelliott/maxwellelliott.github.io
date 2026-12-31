@@ -213,6 +213,15 @@ h3 { font-size: 1.5rem; line-height: 1.12; }
 .strand + .year-group h2, .strand + .year-group .paper:first-child, .strand + .year-group .news-item:first-child { padding-top: 0; }
 .year-group h2 { font-size: 1.5rem; padding-top: 0.9rem; }
 .year-group .paper { grid-template-columns: minmax(0, 1fr) minmax(12rem, 17rem); }
+/* papers page: a drawn strand above each year. Counted from the oldest year, so a new year doesn't change the others. */
+.year-group[data-year] { --strand: var(--gfap); border-top: 0; padding-bottom: 2.5rem; }
+.year-group[data-year]:nth-last-of-type(6n + 4) { --strand: var(--methylation); }
+.year-group[data-year]:nth-last-of-type(6n + 3) { --strand: var(--tau); }
+.year-group[data-year]:nth-last-of-type(6n + 2) { --strand: var(--dna); }
+.year-group[data-year]:nth-last-of-type(6n + 1) { --strand: var(--testing); }
+.year-group[data-year]:nth-last-of-type(6n) { --strand: var(--synuclein); }
+.year-group[data-year]::before { content: ""; grid-column: 1 / -1; height: 20px; margin-bottom: 1.4rem; background: var(--strand) left center / 1180px 20px no-repeat; }
+.year-group[data-year] h2, .year-group[data-year] .paper:first-child { padding-top: 0; }
 .year-group .paper:last-child { border-bottom: 0; }
 .year-group .paper-list { border-top: 0; }
 .paper:target { background: var(--tint); box-shadow: 0 0 0 0.75rem var(--tint); }
@@ -341,7 +350,8 @@ h3 { font-size: 1.5rem; line-height: 1.12; }
   .paper, .year-group .paper { grid-template-columns: minmax(0, 1fr); }
   .year-group, .news-item { grid-template-columns: minmax(0, 1fr); }
   .strand + .year-group .paper:first-child, .strand + .year-group .news-item:first-child { padding-top: 0.6rem; }
-  .strand { background-size: 1003px 17px; height: 17px; }
+  .year-group[data-year] .paper:first-child { padding-top: 0.6rem; }
+  .strand, .year-group[data-year]::before { background-size: 1003px 17px; height: 17px; }
   .chart text { font-size: 22px; } .chart .lab { font-size: 24px; } .chart .note { font-size: 22px; }
   .year-axis text { font-size: 24px; } .year-axis .yr-alt { display: none; }
   .site-footer__cols { grid-template-columns: minmax(0, 1fr); }
