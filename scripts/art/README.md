@@ -13,6 +13,7 @@
 - `bridge.py` draws the Stone Arch Bridge and downtown Minneapolis for the Join page.
 - `slices.py` draws the cartoon brain slices (needs shapely). Its output in `slices/` is read by `hills.py` and `draw.py`.
 - `brains.py` prints the simulated figure in "Go big". It holds group averages only. Never put any person's real data in this repo.
-- `logo/` holds the Elliott Lab logo. `draw.py` recolors it for each background and makes the browser icon from the plain version.
+- `logo/` holds the Elliott Lab logo. `draw.py` recolors it for each background.
+- `icon.py` draws the browser tab icon: Max's initials, ME, in the same strokes as the logo.
 
 Files ending in `-night` are for the dark theme.
