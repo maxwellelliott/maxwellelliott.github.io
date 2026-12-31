@@ -22,7 +22,7 @@ GitHub Pages serves, usually within a minute or two of a push.
 | `assets/site.js` | Dark-mode switch, phone menu, papers dot chart, Altmetric scores |
 | `images/` | Images hosted on this site (e.g. `headshot.jpeg`) |
 | `files/` | PDFs (old CV links point here, so keep these paths stable) |
-| `favicon.svg` | Browser tab icon |
+| `favicon.svg` | Browser tab icon, Max's initials, ME. `favicon.ico` and `apple-touch-icon.png` are copies for older browsers and phones. If it changes, raise the `?v=2` in every page so browsers fetch the new one |
 | `scripts/sync_orcid.py` | Adds new ORCID papers to the Papers page (run weekly) |
 | `scripts/orcid-skip.txt` | ORCID entries the sync should never add |
 | `.github/workflows/orcid-sync.yml` | The weekly job that runs the sync |
