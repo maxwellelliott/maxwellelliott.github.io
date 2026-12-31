@@ -10,7 +10,7 @@ GitHub Pages serves, usually within a minute or two of a push.
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | Home page (research, recent papers, contact) |
+| `index.html` | Home page (research, selected papers, contact) |
 | `publications/index.html` | Full publication list |
 | `about/index.html` | About me (bio) |
 | `news/index.html` | Lab news |
@@ -38,8 +38,8 @@ made in all six files.
 ## The look
 
 White pages, maroon titles and rules, and small drawn details from the lab's science. Each section opens with a strand:
-`<div class="strand" style="--strand: var(--neuron)" aria-hidden="true"></div>`. The choices are `methylation`, `neuron`,
-`cerebellum`, `tau`, `synuclein` and `gfap`. Colors and fonts are set once, at the top of `assets/site.css`.
+`<div class="strand" style="--strand: var(--neuron)" aria-hidden="true"></div>`. The choices are `dna`, `methylation`, `neuron`,
+`cerebellum`, `tau`, `synuclein`, `gfap` and `testing`. Colors and fonts are set once, at the top of `assets/site.css`.
 
 ## Papers page: ORCID sync and Altmetric
 
