@@ -15,14 +15,14 @@ GitHub Pages serves, usually within a minute or two of a push.
 | `about/index.html` | About me (bio) |
 | `news/index.html` | Lab news |
 | `join/index.html` | Recruiting / how to join the lab |
-| `design/index.html` | Design, biology and credits (linked from the footer) |
+| `design/index.html` | Design and credits (linked from the footer) |
 | `assets/site.css` | All styles, including dark mode |
-| `assets/art/` | The drawn hills, bridge and strands (made by `scripts/art/draw.py`) |
+| `assets/art/` | The drawn hills, bridge, strands and lab logo (made by `scripts/art/draw.py`) |
 | `assets/fonts/` | Sofia Sans and Sofia Sans Condensed (SIL Open Font License) |
 | `assets/site.js` | Dark-mode switch, phone menu, papers dot chart, Altmetric scores |
 | `images/` | Images hosted on this site (e.g. `headshot.jpeg`) |
 | `files/` | PDFs (old CV links point here, so keep these paths stable) |
-| `favicon.svg` | Browser tab icon, Max's initials, ME. `favicon.ico` and `apple-touch-icon.png` are copies for older browsers and phones. If it changes, raise the `?v=2` in every page so browsers fetch the new one |
+| `favicon.svg` | Browser tab icon, Max's initials, ME. `favicon.ico` and `apple-touch-icon.png` are copies for older browsers and phones. If it changes, raise the `?v=3` in every page so browsers fetch the new one |
 | `scripts/sync_orcid.py` | Adds new ORCID papers to the Papers page (run weekly) |
 | `scripts/orcid-skip.txt` | ORCID entries the sync should never add |
 | `.github/workflows/orcid-sync.yml` | The weekly job that runs the sync |
